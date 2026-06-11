@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student list app</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            width: 350px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            background: #4BB8FA;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1591DC;
+        }
+
+        .list {
+            text-align: left;
+        }
+
+        .list p {
+            background: #e7faf9;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+    </style>
+
+
+
+
+
+
+</head>
+
+<body>
+    <div class="container">
+        <h2>STUDENT LIST</h2>
+        <input id="input" type="text" placeholder="students">
+        <br>
+        <button id="add">ADD</button>
+        <br>
+        <div class="list" id="output"></div>
+
+    </div>
+    <script>
+        let students = [];
+
+        let input = document.querySelector("#input")
+        let output = document.querySelector("#output")
+        let button = document.querySelector("#add")
+        button.onclick = () => {
+            let name = input.value.trim();
+            if (name === "") return;
+
+            students.push(name);
+            input.value = ""
+            output.innerHTML = "";
+            for (let i = 0; i < students.length; i++) {
+                output.innerHTML = output.innerHTML + `<p>${i + 1}. ${students[i]}</p>`;
+            }
+
+
+
+        }
+
+    </script>
+
+</body>
+
+</html>
